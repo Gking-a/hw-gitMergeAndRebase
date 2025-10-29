@@ -1,4 +1,4 @@
 #include <stdio.h>
 int main() {
-    printf("A"); // A
+    printf("B"); // B
 }
