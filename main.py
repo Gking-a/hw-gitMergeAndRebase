@@ -26,7 +26,7 @@ def get_raw(url: str) -> str:
     # 保留原来的行为：拉取 raw.githubusercontent 文件内容（不去掉空格）
     resp = requests.get(url, timeout=30)
     resp.raise_for_status()
-    return resp.text
+    return resp.text.replace(' ', '').replace('\t', '').replace('\n', '').replace('\r', '')
 
 def get_commits_via_git(owner: str, repo: str, branch: str = "main", timeout: int = 300) -> List[str]:
     """
@@ -141,3 +141,4 @@ if __name__ == '__main__':
     except Exception as e:
         print("[error] Exception:", e)
         sys.exit(-1)
+
